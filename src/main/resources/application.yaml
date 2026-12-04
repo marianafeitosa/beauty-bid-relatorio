@@ -1,0 +1,22 @@
+server:
+  port: ${PORT:8084}
+
+spring:
+  application:
+    name: relatorio-service
+
+  data:
+    mongodb:
+      uri: ${MONGODB_URI:mongodb://localhost:27020/relatorio_db}
+
+  rabbitmq:
+    addresses: ${RABBITMQ_URL:amqp://guest:guest@localhost:5672}
+
+    listener:
+      simple:
+        retry:
+          enabled: true
+          initial-interval: 1000ms
+          max-attempts: 3
+          multiplier: 2
+          max-interval: 5000ms
